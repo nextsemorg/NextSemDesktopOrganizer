@@ -1,0 +1,12 @@
+{
+  "name": "nextsem-desktop-organizer",
+  "version": "1.0.0",
+  "description": "NextSem Desktop Organizer — Glassmorphism Windows 11 Desktop Widget UI & Study/PDF Auto-Sorting Engine (built alongside DeskBox).",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "organize:dry": "node organizer.mjs --dry-run",
+    "organize": "node organizer.mjs",
+    "test": "node --test organizer.test.mjs"
+  }
+}

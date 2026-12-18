@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextSem Desktop Organizer • Windows 11 Glass Widget</title>
+  <style>
+    :root {
+      --bg: #050914;
+      --glass: rgba(15, 23, 42, 0.62);
+      --border: rgba(52, 211, 153, 0.28);
+      --accent: #04AA6D;
+      --cyan: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(4, 170, 109, 0.24), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.20), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      padding: 20px;
+    }
+    .shell { max-width: 1120px; margin: 0 auto; display: grid; gap: 18px; }
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: #020617; border: 2px solid var(--accent); color: #34d399;
+      font-family: monospace; font-weight: 900; font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    h1 { font-size: 20px; font-weight: 800; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .fence-title {
+      font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      color: #6ee7b7; margin-bottom: 12px; display: flex; justify-content: space-between;
+    }
+    .links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tile {
+      display: block; text-decoration: none; color: var(--text);
+      padding: 12px; border-radius: 14px;
+      background: rgba(2, 6, 23, 0.65); border: 1px solid rgba(148, 163, 184, 0.18);
+      transition: 0.15s ease;
+    }
+    .tile:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .tile strong { display: block; font-size: 13px; }
+    .tile span { font-size: 11px; color: var(--muted); }
+    input[type="text"], textarea {
+      width: 100%; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(2, 6, 23, 0.78); color: var(--text);
+      padding: 11px 13px; font-size: 14px; outline: none;
+    }
+    input[type="text"]:focus, textarea:focus { border-color: var(--accent); }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    button {
+      border: none; border-radius: 12px; padding: 10px 16px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid rgba(148, 163, 184, 0.25); }
+    .plan-list { margin-top: 12px; max-height: 220px; overflow-y: auto; display: grid; gap: 8px; }
+    .plan-item {
+      padding: 9px 12px; border-radius: 10px; font-size: 12px;
+      background: rgba(2, 6, 23, 0.6); border: 1px solid rgba(148, 163, 184, 0.15);
+      display: flex; justify-content: space-between; gap: 10px;
+    }
+    .badge { color: #34d399; font-family: monospace; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="glass header">
+      <div class="brand">
+        <div class="logo">NS</div>
+        <div>
+          <h1>NextSem Desktop Organizer</h1>
+          <div class="sub">Windows 11 Glassmorphism Study Fence &bull; Powered by DeskBox + NextSem Rules</div>
+        </div>
+      </div>
+      <div class="sub" id="clock"></div>
+    </div>
+
+    <div class="grid">
+      <!-- Fence 1: NextSem Portals -->
+      <section class="glass">
+        <div class="fence-title"><span>NextSem Study Portals</span><span>LIVE</span></div>
+        <div class="links">
+          <a class="tile" href="https://nextsem.online/practical" target="_blank">
+            <strong>Practical Coding Labs</strong><span>nextsem.online/practical</span>
+          </a>
+          <a class="tile" href="https://bca.nextsem.online" target="_blank">
+            <strong>IGNOU BCA Theory</strong><span>bca.nextsem.online</span>
+          </a>
+          <a class="tile" href="https://bca.nextsem.online/computer-basics" target="_blank">
+            <strong>Hardware &amp; Win 11 OS</strong><span>A5 Spiral Notebook</span>
+          </a>
+          <a class="tile" href="https://worksheet.nextsem.online" target="_blank">
+            <strong>Worksheets Hub</strong><span>worksheet.nextsem.online</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Fence 2: Quick Desktop Notes -->
+      <section class="glass">
+        <div class="fence-title"><span>Quick Study Notes</span><span>AUTO-SAVED</span></div>
+        <textarea id="notes" rows="6" placeholder="Type quick formulas, batch reminders, or Windows 11 shortcuts..."></textarea>
+      </section>
+    </div>
+
+    <!-- Fence 3: Study & PDF Auto-Organizer -->
+    <section class="glass">
+      <div class="fence-title"><span>Study &amp; PDF Auto-Organizer</span><span>6 SMART RULES</span></div>
+      <input type="text" id="targetDir" placeholder="Folder path (defaults to Windows Desktop)" />
+      <div class="row">
+        <button class="btn-secondary" onclick="runOrganizer(true)">Preview Sort (Dry Run)</button>
+        <button class="btn-primary" onclick="runOrganizer(false)">Organize Folder Now</button>
+      </div>
+      <div id="status" class="sub" style="margin-top:10px;"></div>
+      <div id="plan" class="plan-list"></div>
+    </section>
+  </div>
+
+  <script>
+    const clockEl = document.getElementById("clock");
+    const updateClock = () => clockEl.textContent = new Date().toLocaleString();
+    updateClock(); setInterval(updateClock, 1000);
+
+    const notesEl = document.getElementById("notes");
+    notesEl.value = localStorage.getItem("nextsem_desktop_notes") || "";
+    notesEl.addEventListener("input", () => localStorage.setItem("nextsem_desktop_notes", notesEl.value));
+
+    fetch("/api/rules").then(r => r.json()).then(d => {
+      document.getElementById("targetDir").value = d.defaultDir || "";
+    });
+
+    async function runOrganizer(dryRun) {
+      const targetDir = document.getElementById("targetDir").value.trim();
+      const status = document.getElementById("status");
+      const planEl = document.getElementById("plan");
+      status.textContent = dryRun ? "Scanning folder..." : "Organizing files...";
+      const res = await fetch(dryRun ? "/api/scan" : "/api/organize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ targetDir }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        status.textContent = "Error: " + (data.error || "Failed");
+        return;
+      }
+      status.textContent = `${data.count} loose file(s) ${dryRun ? "matched" : "moved"} in ${data.targetDir}`;
+      planEl.innerHTML = data.plan.map(p =>
+        `<div class="plan-item"><span>${p.file}</span><span class="badge">→ ${p.destinationFolder}</span></div>`
+      ).join("") || `<div class="sub">Folder is already clean!</div>`;
+    }
+  </script>
+</body>
+</html>
